@@ -2,7 +2,27 @@
     <!-- 日本語 -->
     <string name="app_name">関数電卓</string>
 
-    <string name="example_item_one">サンプル項目</string>
-    <string name="example_item_two">もう一つのサンプル</string>
-    <string name="example_toast">テンプレートからこんにちは！</string>
+    <string name="mode_basic">標準</string>
+    <string name="mode_scientific">関数</string>
+    <string name="history">履歴</string>
+    <string name="settings">設定</string>
+
+    <string name="error_syntax">構文エラー</string>
+    <string name="error_math">計算エラー</string>
+    <string name="error_overflow">オーバーフロー</string>
+    <string name="no_fraction">正確な分数がありません</string>
+    <string name="copied">コピーしました</string>
+    <string name="result_copied_label">結果</string>
+
+    <!-- Key descriptions (TalkBack) -->
+    <string name="key_clear_all">全消去</string>
+    <string name="key_backspace">削除</string>
+    <string name="key_parentheses">かっこ</string>
+    <string name="key_percent">パーセント</string>
+    <string name="key_divide">割る</string>
+    <string name="key_multiply">掛ける</string>
+    <string name="key_subtract">引く</string>
+    <string name="key_add">足す</string>
+    <string name="key_equals">等しい</string>
+    <string name="key_decimal">小数点</string>
 </resources>

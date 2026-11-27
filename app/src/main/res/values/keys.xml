@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key labels are symbols, the same in every language: not translatable.
+     The decimal key label is set from code (it follows the separator). -->
+<resources>
+    <string name="key_label_ac" translatable="false">AC</string>
+    <string name="key_label_paren" translatable="false">( )</string>
+    <string name="key_label_percent" translatable="false">%</string>
+    <string name="key_label_divide" translatable="false">÷</string>
+    <string name="key_label_multiply" translatable="false">×</string>
+    <string name="key_label_subtract" translatable="false">−</string>
+    <string name="key_label_add" translatable="false">+</string>
+    <string name="key_label_equals" translatable="false">=</string>
+</resources>

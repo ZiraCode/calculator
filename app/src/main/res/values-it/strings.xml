@@ -2,7 +2,27 @@
     <!-- Italiano -->
     <string name="app_name">Calcolatrice scientifica</string>
 
-    <string name="example_item_one">Elemento di esempio</string>
-    <string name="example_item_two">Un altro esempio</string>
-    <string name="example_toast">Ciao dal modello!</string>
+    <string name="mode_basic">Base</string>
+    <string name="mode_scientific">Scientifica</string>
+    <string name="history">Cronologia</string>
+    <string name="settings">Impostazioni</string>
+
+    <string name="error_syntax">Errore di sintassi</string>
+    <string name="error_math">Errore matematico</string>
+    <string name="error_overflow">Overflow</string>
+    <string name="no_fraction">Nessuna frazione esatta</string>
+    <string name="copied">Copiato</string>
+    <string name="result_copied_label">Risultato</string>
+
+    <!-- Key descriptions (TalkBack) -->
+    <string name="key_clear_all">Cancella tutto</string>
+    <string name="key_backspace">Cancella</string>
+    <string name="key_parentheses">Parentesi</string>
+    <string name="key_percent">Percentuale</string>
+    <string name="key_divide">Dividi</string>
+    <string name="key_multiply">Moltiplica</string>
+    <string name="key_subtract">Meno</string>
+    <string name="key_add">Più</string>
+    <string name="key_equals">Uguale</string>
+    <string name="key_decimal">Separatore decimale</string>
 </resources>

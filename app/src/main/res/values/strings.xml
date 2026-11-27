@@ -1,10 +1,28 @@
 <resources>
-    <!-- Default language: English (fallback for any language without a translation).
-          Add every new UI string in ALL 7 files the same day. -->
+    <!-- Default language: English (fallback for any language without a translation). Add every new UI string in ALL 7 files the same day. -->
     <string name="app_name">Scientific Calculator</string>
 
-    <!-- Example strings: delete them when the real screen exists -->
-    <string name="example_item_one">Example item</string>
-    <string name="example_item_two">Another example</string>
-    <string name="example_toast">Hello from the template!</string>
+    <string name="mode_basic">Basic</string>
+    <string name="mode_scientific">Scientific</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+
+    <string name="error_syntax">Syntax error</string>
+    <string name="error_math">Math error</string>
+    <string name="error_overflow">Overflow</string>
+    <string name="no_fraction">No exact fraction</string>
+    <string name="copied">Copied</string>
+    <string name="result_copied_label">Result</string>
+
+    <!-- Key descriptions (TalkBack) -->
+    <string name="key_clear_all">Clear all</string>
+    <string name="key_backspace">Delete</string>
+    <string name="key_parentheses">Parentheses</string>
+    <string name="key_percent">Percent</string>
+    <string name="key_divide">Divide</string>
+    <string name="key_multiply">Multiply</string>
+    <string name="key_subtract">Minus</string>
+    <string name="key_add">Plus</string>
+    <string name="key_equals">Equals</string>
+    <string name="key_decimal">Decimal separator</string>
 </resources>
