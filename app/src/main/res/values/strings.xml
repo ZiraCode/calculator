@@ -1,0 +1,10 @@
+<resources>
+    <!-- Default language: English (fallback for any language without a translation).
+          Add every new UI string in ALL 7 files the same day. -->
+    <string name="app_name">Scientific Calculator</string>
+
+    <!-- Example strings: delete them when the real screen exists -->
+    <string name="example_item_one">Example item</string>
+    <string name="example_item_two">Another example</string>
+    <string name="example_toast">Hello from the template!</string>
+</resources>

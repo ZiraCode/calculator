@@ -1,0 +1,8 @@
+<resources>
+    <!-- Italiano -->
+    <string name="app_name">Calcolatrice scientifica</string>
+
+    <string name="example_item_one">Elemento di esempio</string>
+    <string name="example_item_two">Un altro esempio</string>
+    <string name="example_toast">Ciao dal modello!</string>
+</resources>

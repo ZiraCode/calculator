@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome layer (themed icons, Android 13+): same drawing as the
+     foreground, plain white. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        <path
+            android:pathData="M32,54 a22,22 0 1 0 44,0 a22,22 0 1 0 -44,0"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M50,54 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0"
+            android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

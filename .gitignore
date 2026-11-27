@@ -1,0 +1,25 @@
+# Build
+.gradle/
+build/
+app/build/
+
+# IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local
+local.properties
+.DS_Store
+
+# Signing keys: never in the repository
+*.jks
+*.keystore
+keystore.properties
+
+# Private development notes, not part of the project
+AGENTS.md
+PLAN.md
+PLAN-DESARROLLO.md

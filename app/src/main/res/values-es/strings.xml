@@ -1,0 +1,9 @@
+<resources>
+    <!-- Español -->
+    <string name="app_name">Calculadora Científica</string>
+
+    <!-- Cadenas de ejemplo: bórralas cuando exista la pantalla real -->
+    <string name="example_item_one">Elemento de ejemplo</string>
+    <string name="example_item_two">Otro ejemplo</string>
+    <string name="example_toast">¡Hola desde la plantilla!</string>
+</resources>

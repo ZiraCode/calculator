@@ -1,0 +1,8 @@
+<resources>
+    <!-- 中文 -->
+    <string name="app_name">科学计算器</string>
+
+    <string name="example_item_one">示例条目</string>
+    <string name="example_item_two">另一个示例</string>
+    <string name="example_toast">来自模板的问候！</string>
+</resources>

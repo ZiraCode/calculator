@@ -1,0 +1,8 @@
+<resources>
+    <!-- 日本語 -->
+    <string name="app_name">関数電卓</string>
+
+    <string name="example_item_one">サンプル項目</string>
+    <string name="example_item_two">もう一つのサンプル</string>
+    <string name="example_toast">テンプレートからこんにちは！</string>
+</resources>

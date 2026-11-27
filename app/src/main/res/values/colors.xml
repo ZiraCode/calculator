@@ -1,0 +1,27 @@
+<resources>
+    <!-- Placeholder brand color: replace with the app's color and regenerate
+         the whole md_* palette (Material Theme Builder, RECETAS section 5).
+         These values are the QR Reader green (#0F7B5F), kept so the skeleton
+         looks like the series out of the box. -->
+    <color name="ic_launcher_background">#2F5DA8</color>
+
+    <!-- Material 3 palette, light theme -->
+    <color name="md_primary">#0F7B5F</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#A3F2D1</color>
+    <color name="md_on_primary_container">#002117</color>
+    <color name="md_secondary">#4B635A</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#CDE8DD</color>
+    <color name="md_on_secondary_container">#062019</color>
+    <color name="md_surface">#F4FBF7</color>
+    <color name="md_on_surface">#171D1B</color>
+    <color name="md_on_surface_variant">#3F4945</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#EFF5F1</color>
+    <color name="md_surface_container">#E9EFEB</color>
+    <color name="md_surface_container_high">#E3EAE6</color>
+    <color name="md_surface_container_highest">#DDE4E0</color>
+    <color name="md_outline">#6F7975</color>
+    <color name="md_outline_variant">#BFC9C3</color>
+</resources>

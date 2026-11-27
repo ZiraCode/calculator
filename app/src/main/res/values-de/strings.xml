@@ -1,0 +1,8 @@
+<resources>
+    <!-- Deutsch -->
+    <string name="app_name">Wissenschaftlicher Rechner</string>
+
+    <string name="example_item_one">Beispieleintrag</string>
+    <string name="example_item_two">Noch ein Beispiel</string>
+    <string name="example_toast">Hallo von der Vorlage!</string>
+</resources>
