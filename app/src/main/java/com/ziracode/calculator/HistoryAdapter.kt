@@ -50,8 +50,8 @@ class HistoryAdapter(
         b.header.isVisible = firstOfDay
         if (firstOfDay) b.header.text = dayName(context, entry.time)
 
-        b.expression.text = DisplayOptions.expression(entry.expression)
-        b.result.text = context.getString(R.string.history_result, DisplayOptions.format(entry.value))
+        b.expression.text = DisplayOptions.expression(context, entry.expression)
+        b.result.text = context.getString(R.string.history_result, DisplayOptions.format(context, entry.value))
 
         // Corners: 20dp on the group edges, 4dp between entries of the same day.
         val density = context.resources.displayMetrics.density

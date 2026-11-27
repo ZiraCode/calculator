@@ -87,4 +87,26 @@
     <string name="key_m_plus">Zum Speicher addieren</string>
     <string name="key_m_minus">Vom Speicher subtrahieren</string>
     <string name="key_fraction">Bruch oder Dezimalzahl</string>
+
+    <!-- Settings -->
+    <string name="section_results">Ergebnisse</string>
+    <string name="result_format">Ergebnisformat</string>
+    <string name="format_auto">Automatisch</string>
+    <string name="format_fixed">%1$d Dezimalstellen</string>
+    <string name="format_scientific">Wissenschaftliche Notation</string>
+    <string name="decimal_separator">Dezimaltrennzeichen</string>
+    <string name="separator_auto">Automatisch (je nach Sprache)</string>
+    <string name="separator_point">Punkt (1.5)</string>
+    <string name="separator_comma">Komma (1,5)</string>
+    <string name="grouping">Tausendertrennzeichen</string>
+    <string name="section_keyboard">Tastatur</string>
+    <string name="haptics">Beim Tippen vibrieren</string>
+    <string name="section_history">Verlauf</string>
+    <string name="save_history">Verlauf speichern</string>
+    <string name="section_about">Info</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="about">Über</string>
+    <string name="about_text">Kostenloser wissenschaftlicher Taschenrechner ohne Werbung und ohne Internetverbindung. Alles wird auf deinem Telefon berechnet. Open Source.</string>
+    <string name="version">Version %1$s</string>
+    <string name="no_app_to_open">Keine App kann dies öffnen</string>
 </resources>

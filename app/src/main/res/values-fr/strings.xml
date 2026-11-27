@@ -87,4 +87,26 @@
     <string name="key_m_plus">Ajouter à la mémoire</string>
     <string name="key_m_minus">Soustraire de la mémoire</string>
     <string name="key_fraction">Fraction ou décimal</string>
+
+    <!-- Settings -->
+    <string name="section_results">Résultats</string>
+    <string name="result_format">Format du résultat</string>
+    <string name="format_auto">Automatique</string>
+    <string name="format_fixed">%1$d décimales</string>
+    <string name="format_scientific">Notation scientifique</string>
+    <string name="decimal_separator">Séparateur décimal</string>
+    <string name="separator_auto">Automatique (selon la langue)</string>
+    <string name="separator_point">Point (1.5)</string>
+    <string name="separator_comma">Virgule (1,5)</string>
+    <string name="grouping">Séparateur de milliers</string>
+    <string name="section_keyboard">Clavier</string>
+    <string name="haptics">Vibrer à chaque touche</string>
+    <string name="section_history">Historique</string>
+    <string name="save_history">Enregistrer l\'historique</string>
+    <string name="section_about">À propos</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="about">À propos</string>
+    <string name="about_text">Calculatrice scientifique gratuite, sans publicité et sans connexion Internet. Tout est calculé sur votre téléphone. Open source.</string>
+    <string name="version">Version %1$s</string>
+    <string name="no_app_to_open">Aucune application ne peut l\'ouvrir</string>
 </resources>

@@ -1,31 +1,39 @@
 package com.ziracode.calculator
 
+import android.content.Context
 import com.ziracode.calculator.engine.FormatOptions
 import com.ziracode.calculator.engine.NumberFormatter
-import com.ziracode.calculator.engine.ResultFormat
 import com.ziracode.calculator.engine.Symbols
 import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 /**
  * How numbers are shown, shared by the main screen and the history.
- * For now it follows the language; the settings screen (phase 5) will
- * choose here.
+ * It is the only place that turns the settings into a decimal separator
+ * and a number format.
  */
 object DisplayOptions {
 
-    fun decimalSeparator(): Char {
+    /** Separator that follows the phone's language (comma, or point otherwise). */
+    private fun languageSeparator(): Char {
         val separator = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
         return if (separator == ',') ',' else '.'
     }
 
-    fun format(value: Double, decimalSeparator: Char = decimalSeparator()): String =
+    fun decimalSeparator(context: Context): Char =
+        when (Settings.separatorChoice(context)) {
+            SeparatorChoice.POINT -> '.'
+            SeparatorChoice.COMMA -> ','
+            SeparatorChoice.AUTO -> languageSeparator()
+        }
+
+    fun format(context: Context, value: Double, decimalSeparator: Char = decimalSeparator(context)): String =
         NumberFormatter.format(
             value,
-            FormatOptions(ResultFormat.AUTO, decimalSeparator, grouping = true)
+            FormatOptions(Settings.resultFormat(context), decimalSeparator, Settings.grouping(context))
         )
 
     /** Internal expression text with the chosen decimal separator (1 char for 1 char). */
-    fun expression(text: String, decimalSeparator: Char = decimalSeparator()): String =
+    fun expression(context: Context, text: String, decimalSeparator: Char = decimalSeparator(context)): String =
         text.replace(Symbols.DECIMAL_POINT, decimalSeparator)
 }

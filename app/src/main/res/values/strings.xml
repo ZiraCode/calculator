@@ -87,4 +87,26 @@
     <string name="key_m_plus">Add to memory</string>
     <string name="key_m_minus">Subtract from memory</string>
     <string name="key_fraction">Fraction or decimal</string>
+
+    <!-- Settings -->
+    <string name="section_results">Results</string>
+    <string name="result_format">Result format</string>
+    <string name="format_auto">Automatic</string>
+    <string name="format_fixed">%1$d decimals</string>
+    <string name="format_scientific">Scientific notation</string>
+    <string name="decimal_separator">Decimal separator</string>
+    <string name="separator_auto">Automatic (language)</string>
+    <string name="separator_point">Point (1.5)</string>
+    <string name="separator_comma">Comma (1,5)</string>
+    <string name="grouping">Thousands separator</string>
+    <string name="section_keyboard">Keyboard</string>
+    <string name="haptics">Vibrate on key press</string>
+    <string name="section_history">History</string>
+    <string name="save_history">Save history</string>
+    <string name="section_about">About</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="about">About</string>
+    <string name="about_text">Free scientific calculator, no ads and no Internet connection. Everything is calculated on your phone. Open source.</string>
+    <string name="version">Version %1$s</string>
+    <string name="no_app_to_open">No app can open this</string>
 </resources>

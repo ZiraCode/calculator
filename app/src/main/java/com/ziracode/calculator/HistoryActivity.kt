@@ -50,7 +50,7 @@ class HistoryActivity : AppCompatActivity() {
     }
 
     private fun copyEntry(entry: HistoryEntry) {
-        val text = DisplayOptions.expression(entry.expression) + " = " + DisplayOptions.format(entry.value)
+        val text = DisplayOptions.expression(this, entry.expression) + " = " + DisplayOptions.format(this, entry.value)
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.clipboard_label), text))
         // Android 13+ already shows its own confirmation.

@@ -87,4 +87,26 @@
     <string name="key_m_plus">メモリに加算</string>
     <string name="key_m_minus">メモリから減算</string>
     <string name="key_fraction">分数または小数</string>
+
+    <!-- Settings -->
+    <string name="section_results">結果</string>
+    <string name="result_format">結果の表示形式</string>
+    <string name="format_auto">自動</string>
+    <string name="format_fixed">小数点以下%1$d桁</string>
+    <string name="format_scientific">指数表記</string>
+    <string name="decimal_separator">小数点記号</string>
+    <string name="separator_auto">自動（言語に合わせる）</string>
+    <string name="separator_point">ピリオド (1.5)</string>
+    <string name="separator_comma">カンマ (1,5)</string>
+    <string name="grouping">桁区切り</string>
+    <string name="section_keyboard">キーボード</string>
+    <string name="haptics">キー操作時に振動</string>
+    <string name="section_history">履歴</string>
+    <string name="save_history">履歴を保存</string>
+    <string name="section_about">このアプリについて</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="about">このアプリについて</string>
+    <string name="about_text">広告なし、インターネット接続不要の無料関数電卓です。計算はすべて端末上で行われます。オープンソース。</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="no_app_to_open">開けるアプリがありません</string>
 </resources>

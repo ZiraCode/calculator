@@ -87,4 +87,26 @@
     <string name="key_m_plus">加到内存</string>
     <string name="key_m_minus">从内存减去</string>
     <string name="key_fraction">分数或小数</string>
+
+    <!-- Settings -->
+    <string name="section_results">结果</string>
+    <string name="result_format">结果格式</string>
+    <string name="format_auto">自动</string>
+    <string name="format_fixed">%1$d 位小数</string>
+    <string name="format_scientific">科学计数法</string>
+    <string name="decimal_separator">小数点符号</string>
+    <string name="separator_auto">自动（跟随语言）</string>
+    <string name="separator_point">句点 (1.5)</string>
+    <string name="separator_comma">逗号 (1,5)</string>
+    <string name="grouping">千位分隔符</string>
+    <string name="section_keyboard">键盘</string>
+    <string name="haptics">按键时振动</string>
+    <string name="section_history">历史记录</string>
+    <string name="save_history">保存历史记录</string>
+    <string name="section_about">关于</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="about">关于</string>
+    <string name="about_text">免费的科学计算器，无广告，无需联网。所有计算都在你的手机上完成。开源。</string>
+    <string name="version">版本 %1$s</string>
+    <string name="no_app_to_open">没有应用可以打开它</string>
 </resources>

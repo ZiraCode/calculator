@@ -87,4 +87,26 @@
     <string name="key_m_plus">Somma alla memoria</string>
     <string name="key_m_minus">Sottrai dalla memoria</string>
     <string name="key_fraction">Frazione o decimale</string>
+
+    <!-- Settings -->
+    <string name="section_results">Risultati</string>
+    <string name="result_format">Formato del risultato</string>
+    <string name="format_auto">Automatico</string>
+    <string name="format_fixed">%1$d decimali</string>
+    <string name="format_scientific">Notazione scientifica</string>
+    <string name="decimal_separator">Separatore decimale</string>
+    <string name="separator_auto">Automatico (in base alla lingua)</string>
+    <string name="separator_point">Punto (1.5)</string>
+    <string name="separator_comma">Virgola (1,5)</string>
+    <string name="grouping">Separatore delle migliaia</string>
+    <string name="section_keyboard">Tastiera</string>
+    <string name="haptics">Vibra alla pressione</string>
+    <string name="section_history">Cronologia</string>
+    <string name="save_history">Salva la cronologia</string>
+    <string name="section_about">Info</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="about">Info</string>
+    <string name="about_text">Calcolatrice scientifica gratuita, senza pubblicità e senza connessione a Internet. Tutto viene calcolato sul tuo telefono. Open source.</string>
+    <string name="version">Versione %1$s</string>
+    <string name="no_app_to_open">Nessuna app può aprirlo</string>
 </resources>

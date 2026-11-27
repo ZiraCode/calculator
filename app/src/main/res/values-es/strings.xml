@@ -87,4 +87,26 @@
     <string name="key_m_plus">Sumar a la memoria</string>
     <string name="key_m_minus">Restar de la memoria</string>
     <string name="key_fraction">Fracción o decimal</string>
+
+    <!-- Settings -->
+    <string name="section_results">Resultados</string>
+    <string name="result_format">Formato del resultado</string>
+    <string name="format_auto">Automático</string>
+    <string name="format_fixed">%1$d decimales</string>
+    <string name="format_scientific">Notación científica</string>
+    <string name="decimal_separator">Separador decimal</string>
+    <string name="separator_auto">Automático (según el idioma)</string>
+    <string name="separator_point">Punto (1.5)</string>
+    <string name="separator_comma">Coma (1,5)</string>
+    <string name="grouping">Separador de miles</string>
+    <string name="section_keyboard">Teclado</string>
+    <string name="haptics">Vibrar al pulsar</string>
+    <string name="section_history">Historial</string>
+    <string name="save_history">Guardar historial</string>
+    <string name="section_about">Acerca de</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="about">Acerca de</string>
+    <string name="about_text">Calculadora científica gratuita, sin anuncios y sin conexión a Internet. Todo se calcula en tu móvil. Código abierto.</string>
+    <string name="version">Versión %1$s</string>
+    <string name="no_app_to_open">No hay ninguna app que pueda abrirlo</string>
 </resources>

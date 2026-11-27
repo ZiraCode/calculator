@@ -119,6 +119,9 @@ class MainActivity : AppCompatActivity() {
         binding.historyButton.setOnClickListener {
             historyLauncher.launch(Intent(this, HistoryActivity::class.java))
         }
+        binding.settingsButton.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
 
         loadSettings()
         render()
@@ -170,11 +173,13 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------- input
 
     private fun onKey(view: View, key: Key) {
-        // Haptic feedback needs no VIBRATE permission. The on/off setting arrives in phase 5.
-        view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        // Haptic feedback needs no VIBRATE permission.
+        if (Settings.hapticsEnabled(this)) {
+            view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
         when (val outcome = session.press(key)) {
-            // The "save history" setting arrives in phase 5: until then it is always on.
-            is PressOutcome.Evaluated -> History.add(this, outcome.expression, outcome.value)
+            is PressOutcome.Evaluated ->
+                if (Settings.saveHistory(this)) History.add(this, outcome.expression, outcome.value)
             PressOutcome.NoFraction ->
                 Toast.makeText(this, R.string.no_fraction, Toast.LENGTH_SHORT).show()
             PressOutcome.None -> Unit
@@ -196,12 +201,11 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------ drawing
 
     private fun loadSettings() {
-        // Settings (phase 5) will choose this; for now it follows the language.
-        decimalSeparator = DisplayOptions.decimalSeparator()
+        decimalSeparator = DisplayOptions.decimalSeparator(this)
         binding.keyDecimal.text = decimalSeparator.toString()
     }
 
-    private fun formatNumber(value: Double): String = DisplayOptions.format(value, decimalSeparator)
+    private fun formatNumber(value: Double): String = DisplayOptions.format(this, value, decimalSeparator)
 
     /** Text of the result line for the current state (null when there is none). */
     private fun resultText(): String? = when (session.mode) {
@@ -231,7 +235,7 @@ class MainActivity : AppCompatActivity() {
 
         // The expression is shown with the chosen decimal separator: a 1-for-1
         // character swap, so cursor offsets are the same as in the session.
-        val shown = DisplayOptions.expression(session.text, decimalSeparator)
+        val shown = DisplayOptions.expression(this, session.text, decimalSeparator)
         expression.suppressCursorEvents = true
         if (expression.text?.toString() != shown) expression.setText(shown)
         val cursor = session.cursor.coerceIn(0, shown.length)
