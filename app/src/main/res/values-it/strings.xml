@@ -14,6 +14,24 @@
     <string name="copied">Copiato</string>
     <string name="result_copied_label">Risultato</string>
 
+    <!-- History -->
+    <string name="back">Indietro</string>
+    <string name="history_empty">Non hai ancora fatto nessun calcolo</string>
+    <string name="clear_history">Svuota la cronologia</string>
+    <string name="clear_confirm_title">Eliminare tutta la cronologia?</string>
+    <plurals name="clear_confirm_message">
+        <item quantity="one">Il %1$d calcolo salvato su questo telefono verrà eliminato. L\'operazione non può essere annullata.</item>
+        <item quantity="other">I %1$d calcoli salvati su questo telefono verranno eliminati. L\'operazione non può essere annullata.</item>
+    </plurals>
+    <string name="clear_confirm_accept">Elimina</string>
+    <string name="today">Oggi</string>
+    <string name="yesterday">Ieri</string>
+    <string name="clipboard_label">Calcolo</string>
+    <plurals name="history_count">
+        <item quantity="one">%1$d calcolo salvato su questo telefono</item>
+        <item quantity="other">%1$d calcoli salvati su questo telefono</item>
+    </plurals>
+
     <!-- Key descriptions (TalkBack) -->
     <string name="key_clear_all">Cancella tutto</string>
     <string name="key_backspace">Cancella</string>

@@ -14,6 +14,24 @@
     <string name="copied">Kopiert</string>
     <string name="result_copied_label">Ergebnis</string>
 
+    <!-- History -->
+    <string name="back">Zurück</string>
+    <string name="history_empty">Sie haben noch nichts berechnet</string>
+    <string name="clear_history">Verlauf leeren</string>
+    <string name="clear_confirm_title">Ganzen Verlauf löschen?</string>
+    <plurals name="clear_confirm_message">
+        <item quantity="one">Die %1$d auf diesem Telefon gespeicherte Berechnung wird gelöscht. Dies kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">Die %1$d auf diesem Telefon gespeicherten Berechnungen werden gelöscht. Dies kann nicht rückgängig gemacht werden.</item>
+    </plurals>
+    <string name="clear_confirm_accept">Löschen</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="clipboard_label">Berechnung</string>
+    <plurals name="history_count">
+        <item quantity="one">%1$d Berechnung auf diesem Handy gespeichert</item>
+        <item quantity="other">%1$d Berechnungen auf diesem Handy gespeichert</item>
+    </plurals>
+
     <!-- Key descriptions (TalkBack) -->
     <string name="key_clear_all">Alles löschen</string>
     <string name="key_backspace">Löschen</string>

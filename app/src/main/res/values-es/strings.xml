@@ -14,6 +14,24 @@
     <string name="copied">Copiado</string>
     <string name="result_copied_label">Resultado</string>
 
+    <!-- History -->
+    <string name="back">Volver</string>
+    <string name="history_empty">Todavía no has hecho ningún cálculo</string>
+    <string name="clear_history">Vaciar historial</string>
+    <string name="clear_confirm_title">¿Borrar todo el historial?</string>
+    <plurals name="clear_confirm_message">
+        <item quantity="one">Se borrará el %1$d cálculo guardado en este móvil. Esta acción no se puede deshacer.</item>
+        <item quantity="other">Se borrarán los %1$d cálculos guardados en este móvil. Esta acción no se puede deshacer.</item>
+    </plurals>
+    <string name="clear_confirm_accept">Borrar</string>
+    <string name="today">Hoy</string>
+    <string name="yesterday">Ayer</string>
+    <string name="clipboard_label">Cálculo</string>
+    <plurals name="history_count">
+        <item quantity="one">%1$d cálculo guardado en este móvil</item>
+        <item quantity="other">%1$d cálculos guardados en este móvil</item>
+    </plurals>
+
     <!-- Key descriptions (TalkBack) -->
     <string name="key_clear_all">Borrar todo</string>
     <string name="key_backspace">Borrar</string>

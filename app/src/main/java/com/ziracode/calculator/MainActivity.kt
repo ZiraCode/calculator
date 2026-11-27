@@ -3,6 +3,7 @@ package com.ziracode.calculator
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
@@ -12,6 +13,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.button.MaterialButton
@@ -20,15 +22,10 @@ import com.ziracode.calculator.engine.AngleUnit
 import com.ziracode.calculator.engine.CalcError
 import com.ziracode.calculator.engine.CalculatorSession
 import com.ziracode.calculator.engine.DisplayMode
-import com.ziracode.calculator.engine.FormatOptions
 import com.ziracode.calculator.engine.FractionConverter
 import com.ziracode.calculator.engine.Key
-import com.ziracode.calculator.engine.NumberFormatter
 import com.ziracode.calculator.engine.PressOutcome
-import com.ziracode.calculator.engine.ResultFormat
 import com.ziracode.calculator.engine.Symbols
-import java.text.DecimalFormatSymbols
-import java.util.Locale
 
 /**
  * Main screen. It only draws the state of [CalculatorSession] and forwards
@@ -45,6 +42,16 @@ class MainActivity : AppCompatActivity() {
 
     private var decimalSeparator = '.'
     private var resultAutoSizing = false
+
+    /** Tapping a history entry brings its expression back to the display. */
+    private val historyLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode != RESULT_OK) return@registerForActivityResult
+            val expression = result.data?.getStringExtra(HistoryActivity.EXTRA_EXPRESSION)
+                ?: return@registerForActivityResult
+            session.loadExpression(expression)
+            render()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -109,6 +116,9 @@ class MainActivity : AppCompatActivity() {
             copyResult()
             true
         }
+        binding.historyButton.setOnClickListener {
+            historyLauncher.launch(Intent(this, HistoryActivity::class.java))
+        }
 
         loadSettings()
         render()
@@ -162,8 +172,9 @@ class MainActivity : AppCompatActivity() {
     private fun onKey(view: View, key: Key) {
         // Haptic feedback needs no VIBRATE permission. The on/off setting arrives in phase 5.
         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-        when (session.press(key)) {
-            is PressOutcome.Evaluated -> Unit // saved to the history in phase 4
+        when (val outcome = session.press(key)) {
+            // The "save history" setting arrives in phase 5: until then it is always on.
+            is PressOutcome.Evaluated -> History.add(this, outcome.expression, outcome.value)
             PressOutcome.NoFraction ->
                 Toast.makeText(this, R.string.no_fraction, Toast.LENGTH_SHORT).show()
             PressOutcome.None -> Unit
@@ -186,13 +197,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadSettings() {
         // Settings (phase 5) will choose this; for now it follows the language.
-        val separator = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
-        decimalSeparator = if (separator == ',') ',' else '.'
+        decimalSeparator = DisplayOptions.decimalSeparator()
         binding.keyDecimal.text = decimalSeparator.toString()
     }
 
-    private fun formatNumber(value: Double): String =
-        NumberFormatter.format(value, FormatOptions(ResultFormat.AUTO, decimalSeparator, grouping = true))
+    private fun formatNumber(value: Double): String = DisplayOptions.format(value, decimalSeparator)
 
     /** Text of the result line for the current state (null when there is none). */
     private fun resultText(): String? = when (session.mode) {
@@ -222,7 +231,7 @@ class MainActivity : AppCompatActivity() {
 
         // The expression is shown with the chosen decimal separator: a 1-for-1
         // character swap, so cursor offsets are the same as in the session.
-        val shown = session.text.replace(Symbols.DECIMAL_POINT, decimalSeparator)
+        val shown = DisplayOptions.expression(session.text, decimalSeparator)
         expression.suppressCursorEvents = true
         if (expression.text?.toString() != shown) expression.setText(shown)
         val cursor = session.cursor.coerceIn(0, shown.length)

@@ -53,7 +53,6 @@
             android:layout_height="48dp"
             android:contentDescription="@string/history"
             android:tooltipText="@string/history"
-            android:visibility="gone"
             app:icon="@drawable/ic_history" />
 
         <com.google.android.material.button.MaterialButton

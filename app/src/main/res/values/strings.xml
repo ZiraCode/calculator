@@ -14,6 +14,24 @@
     <string name="copied">Copied</string>
     <string name="result_copied_label">Result</string>
 
+    <!-- History -->
+    <string name="back">Back</string>
+    <string name="history_empty">No calculations yet</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_confirm_title">Delete the whole history?</string>
+    <plurals name="clear_confirm_message">
+        <item quantity="one">The %1$d calculation saved on this phone will be deleted. This cannot be undone.</item>
+        <item quantity="other">The %1$d calculations saved on this phone will be deleted. This cannot be undone.</item>
+    </plurals>
+    <string name="clear_confirm_accept">Delete</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="clipboard_label">Calculation</string>
+    <plurals name="history_count">
+        <item quantity="one">%1$d calculation saved on this phone</item>
+        <item quantity="other">%1$d calculations saved on this phone</item>
+    </plurals>
+
     <!-- Key descriptions (TalkBack) -->
     <string name="key_clear_all">Clear all</string>
     <string name="key_backspace">Delete</string>

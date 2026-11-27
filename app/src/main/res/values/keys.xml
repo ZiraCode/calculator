@@ -2,6 +2,8 @@
 <!-- Key labels are symbols, the same in every language: not translatable.
      The decimal key label is set from code (it follows the separator). -->
 <resources>
+    <!-- History row: "= result" -->
+    <string name="history_result" translatable="false">= %1$s</string>
     <string name="key_label_ac" translatable="false">AC</string>
     <string name="key_label_paren" translatable="false">( )</string>
     <string name="key_label_percent" translatable="false">%</string>

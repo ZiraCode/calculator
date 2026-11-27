@@ -14,6 +14,24 @@
     <string name="copied">已复制</string>
     <string name="result_copied_label">结果</string>
 
+    <!-- History -->
+    <string name="back">返回</string>
+    <string name="history_empty">您还没有进行过任何计算</string>
+    <string name="clear_history">清空历史记录</string>
+    <string name="clear_confirm_title">删除全部历史记录？</string>
+    <plurals name="clear_confirm_message">
+        <item quantity="one">将删除保存在此手机上的 %1$d 条计算记录。此操作无法撤销。</item>
+        <item quantity="other">将删除保存在此手机上的 %1$d 条计算记录。此操作无法撤销。</item>
+    </plurals>
+    <string name="clear_confirm_accept">删除</string>
+    <string name="today">今天</string>
+    <string name="yesterday">昨天</string>
+    <string name="clipboard_label">计算</string>
+    <plurals name="history_count">
+        <item quantity="one">此手机上保存了 %1$d 条计算记录</item>
+        <item quantity="other">此手机上保存了 %1$d 条计算记录</item>
+    </plurals>
+
     <!-- Key descriptions (TalkBack) -->
     <string name="key_clear_all">全部清除</string>
     <string name="key_backspace">删除</string>

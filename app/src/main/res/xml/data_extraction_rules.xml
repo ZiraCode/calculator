@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nothing leaves the phone. If the app stores sensitive data (the QR Reader
-  history can contain Wi-Fi passwords, two-factor secrets...), exclude that
-  preferences file from cloud backups AND from device transfer (Android 12+).
-  On Android 11 and earlier, android:allowBackup="false" covers it.
-
-<data-extraction-rules>
-    <cloud-backup>
-        <exclude domain="sharedpref" path="data.xml" />
-    </cloud-backup>
-    <device-transfer>
-        <exclude domain="sharedpref" path="data.xml" />
-    </device-transfer>
-</data-extraction-rules>
+  Nothing leaves the phone. The history can contain personal calculations
+  (amounts, salaries...) and the state holds the memory and the last answer:
+  exclude both preferences files from cloud backups AND from device transfer
+  (Android 12+). On Android 11 and earlier, android:allowBackup="false"
+  covers it.
 -->
 <data-extraction-rules>
-    <cloud-backup />
-    <device-transfer />
+    <cloud-backup>
+        <exclude domain="sharedpref" path="history.xml" />
+        <exclude domain="sharedpref" path="state.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="history.xml" />
+        <exclude domain="sharedpref" path="state.xml" />
+    </device-transfer>
 </data-extraction-rules>
