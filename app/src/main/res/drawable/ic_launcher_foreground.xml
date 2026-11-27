@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- PLACEHOLDER launcher icon: a "target". Draw the real logo here.
+<!-- Launcher icon: a calculator drawn with white strokes (body, screen and the
+     plus, minus, times and equals keys) on the brand blue background.
      108x108 with everything inside the 66dp safe-zone circle: the group
-     scales the drawing to 80% (learned the hard way in QR Reader). -->
+     scales the drawing to 80%. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -12,14 +13,33 @@
         android:pivotY="54"
         android:scaleX="0.8"
         android:scaleY="0.8">
+        <!-- Body -->
         <path
-            android:pathData="M32,54 a22,22 0 1 0 44,0 a22,22 0 1 0 -44,0"
+            android:pathData="M38,26 h32 a6,6 0 0 1 6,6 v44 a6,6 0 0 1 -6,6 h-32 a6,6 0 0 1 -6,-6 v-44 a6,6 0 0 1 6,-6 z"
             android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="5"
+            android:strokeWidth="3.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
+        <!-- Screen -->
         <path
-            android:pathData="M50,54 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0"
-            android:fillColor="#FFFFFFFF" />
+            android:pathData="M41,35 h26 a2,2 0 0 1 2,2 v6 a2,2 0 0 1 -2,2 h-26 a2,2 0 0 1 -2,-2 v-6 a2,2 0 0 1 2,-2 z"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Plus and minus -->
+        <path
+            android:pathData="M42,56 h8 M46,52 v8 M58,56 h8"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Times and equals -->
+        <path
+            android:pathData="M43,67 l6,6 M49,67 l-6,6 M58,68 h8 M58,72 h8"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
     </group>
 </vector>

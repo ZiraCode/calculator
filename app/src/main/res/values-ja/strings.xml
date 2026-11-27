@@ -109,6 +109,7 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="about">このアプリについて</string>
     <string name="about_text">広告なし、インターネット接続不要の無料関数電卓です。計算はすべて端末上で行われます。オープンソース。</string>
+    <string name="about_author">開発元：ZiraCode</string>
     <string name="version">バージョン %1$s</string>
     <string name="no_app_to_open">開けるアプリがありません</string>
 </resources>

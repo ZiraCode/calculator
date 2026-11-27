@@ -2,20 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Only the permissions the app REALLY needs. Never INTERNET.
-         Optional hardware (camera...) goes as uses-feature with
-         android:required="false" so the app still installs.
-
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-    -->
-
-    <!-- If a dependency injects network permissions into the merged manifest
-         (e.g. CameraX -> media3-common -> ACCESS_NETWORK_STATE), remove them:
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"
-        tools:node="remove" />
-    -->
+    <!-- This app requests NO permissions (no INTERNET, no VIBRATE: key haptics use
+         performHapticFeedback). The only uses-permission in the merged manifest is
+         androidx's own signature-level DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,
+         which is not a user-facing permission. Never add a dependency that injects
+         network permissions without removing them with tools:node="remove". -->
 
     <application
         android:allowBackup="false"

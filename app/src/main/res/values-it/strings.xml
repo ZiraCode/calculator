@@ -109,6 +109,7 @@
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="about">Info</string>
     <string name="about_text">Calcolatrice scientifica gratuita, senza pubblicità e senza connessione a Internet. Tutto viene calcolato sul tuo telefono. Open source.</string>
+    <string name="about_author">Sviluppata da ZiraCode</string>
     <string name="version">Versione %1$s</string>
     <string name="no_app_to_open">Nessuna app può aprirlo</string>
 </resources>

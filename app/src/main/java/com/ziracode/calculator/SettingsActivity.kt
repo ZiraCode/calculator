@@ -3,6 +3,9 @@ package com.ziracode.calculator
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
+import android.text.util.Linkify
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -158,16 +161,25 @@ class SettingsActivity : AppCompatActivity() {
             null
         }
         val message = getString(R.string.about_text) +
+            "\n\n" + getString(R.string.about_author) + "\n" + WEBSITE_URL +
             (version?.let { "\n\n" + getString(R.string.version, it) } ?: "")
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.app_name)
             .setMessage(message)
             .setPositiveButton(android.R.string.ok, null)
             .show()
+        // Make the website address tappable (opens in the browser).
+        dialog.findViewById<TextView>(android.R.id.message)?.let {
+            Linkify.addLinks(it, Linkify.WEB_URLS)
+            it.movementMethod = LinkMovementMethod.getInstance()
+        }
     }
 
     companion object {
         /** Base URL of the privacy policy (ES and EN), published on GitHub Pages. */
         private const val PRIVACY_BASE_URL = "https://ziracode.github.io/calculator"
+
+        /** Author's website, shown in "About". */
+        private const val WEBSITE_URL = "https://ziracode.github.io"
     }
 }

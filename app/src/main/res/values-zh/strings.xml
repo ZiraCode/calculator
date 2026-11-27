@@ -109,6 +109,7 @@
     <string name="privacy_policy">隐私政策</string>
     <string name="about">关于</string>
     <string name="about_text">免费的科学计算器，无广告，无需联网。所有计算都在你的手机上完成。开源。</string>
+    <string name="about_author">开发者：ZiraCode</string>
     <string name="version">版本 %1$s</string>
     <string name="no_app_to_open">没有应用可以打开它</string>
 </resources>
