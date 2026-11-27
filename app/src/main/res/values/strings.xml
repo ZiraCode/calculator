@@ -45,6 +45,8 @@
     <string name="key_decimal">Decimal separator</string>
     <string name="key_open_paren">Open parenthesis</string>
     <string name="key_close_paren">Close parenthesis</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
     <string name="key_second">Second function</string>
     <string name="key_hyp">Hyperbolic</string>
     <string name="key_angle">Angle unit: %1$s</string>

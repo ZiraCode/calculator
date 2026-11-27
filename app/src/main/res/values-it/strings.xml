@@ -45,6 +45,8 @@
     <string name="key_decimal">Separatore decimale</string>
     <string name="key_open_paren">Parentesi aperta</string>
     <string name="key_close_paren">Parentesi chiusa</string>
+    <string name="state_on">Attivo</string>
+    <string name="state_off">Disattivato</string>
     <string name="key_second">Seconda funzione</string>
     <string name="key_hyp">Iperbolica</string>
     <string name="key_angle">Unità angolare: %1$s</string>

@@ -15,6 +15,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.button.MaterialButton
 import com.ziracode.calculator.databinding.ActivityMainBinding
@@ -402,6 +403,10 @@ class MainActivity : AppCompatActivity() {
                 val active = if (fk.key == Key.SECOND) session.second else session.hyp
                 fk.button.backgroundTintList = ColorStateList.valueOf(if (active) primary else container)
                 fk.button.setTextColor(if (active) onPrimary else onSurface)
+                // TalkBack: say whether the modifier is on, not just its name.
+                ViewCompat.setStateDescription(
+                    fk.button, getString(if (active) R.string.state_on else R.string.state_off)
+                )
             }
         }
     }

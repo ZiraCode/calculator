@@ -45,6 +45,8 @@
     <string name="key_decimal">小数点</string>
     <string name="key_open_paren">左かっこ</string>
     <string name="key_close_paren">右かっこ</string>
+    <string name="state_on">オン</string>
+    <string name="state_off">オフ</string>
     <string name="key_second">第2機能</string>
     <string name="key_hyp">双曲線関数</string>
     <string name="key_angle">角度の単位: %1$s</string>

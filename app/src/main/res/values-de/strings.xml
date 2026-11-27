@@ -45,6 +45,8 @@
     <string name="key_decimal">Dezimaltrennzeichen</string>
     <string name="key_open_paren">Klammer auf</string>
     <string name="key_close_paren">Klammer zu</string>
+    <string name="state_on">An</string>
+    <string name="state_off">Aus</string>
     <string name="key_second">Zweitfunktion</string>
     <string name="key_hyp">Hyperbolisch</string>
     <string name="key_angle">Winkeleinheit: %1$s</string>
