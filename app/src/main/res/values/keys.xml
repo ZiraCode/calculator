@@ -10,4 +10,41 @@
     <string name="key_label_subtract" translatable="false">−</string>
     <string name="key_label_add" translatable="false">+</string>
     <string name="key_label_equals" translatable="false">=</string>
+
+    <!-- Scientific panel. A label that changes with 2nd has both forms; the
+         trigonometric ones are built in code (sin/cos/tan + h + ⁻¹). -->
+    <string name="key_label_second" translatable="false">2nd</string>
+    <string name="key_label_hyp" translatable="false">hyp</string>
+    <string name="key_label_deg" translatable="false">DEG</string>
+    <string name="key_label_rad" translatable="false">RAD</string>
+    <string name="key_label_open_paren" translatable="false">(</string>
+    <string name="key_label_close_paren" translatable="false">)</string>
+    <string name="key_label_sin" translatable="false">sin</string>
+    <string name="key_label_cos" translatable="false">cos</string>
+    <string name="key_label_tan" translatable="false">tan</string>
+    <string name="key_label_ln" translatable="false">ln</string>
+    <string name="key_label_exp_e" translatable="false">eˣ</string>
+    <string name="key_label_log" translatable="false">log</string>
+    <string name="key_label_ten_power" translatable="false">10ˣ</string>
+    <string name="key_label_square" translatable="false">x²</string>
+    <string name="key_label_cube" translatable="false">x³</string>
+    <string name="key_label_power" translatable="false">xʸ</string>
+    <string name="key_label_root_n" translatable="false">ˣ√y</string>
+    <string name="key_label_sqrt" translatable="false">√</string>
+    <string name="key_label_cbrt" translatable="false">∛</string>
+    <string name="key_label_reciprocal" translatable="false">1/x</string>
+    <string name="key_label_abs" translatable="false">|x|</string>
+    <string name="key_label_factorial" translatable="false">x!</string>
+    <string name="key_label_pi" translatable="false">π</string>
+    <string name="key_label_random" translatable="false">Ran#</string>
+    <string name="key_label_euler" translatable="false">e</string>
+    <string name="key_label_exp" translatable="false">EXP</string>
+    <string name="key_label_ans" translatable="false">Ans</string>
+    <string name="key_label_ncr" translatable="false">nCr</string>
+    <string name="key_label_npr" translatable="false">nPr</string>
+    <string name="key_label_mc" translatable="false">MC</string>
+    <string name="key_label_mr" translatable="false">MR</string>
+    <string name="key_label_m_plus" translatable="false">M+</string>
+    <string name="key_label_m_minus" translatable="false">M−</string>
+    <string name="key_label_fraction" translatable="false">S⇔D</string>
 </resources>

@@ -9,10 +9,10 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Top bar: layout selector + history and settings (hidden until their phases) -->
+    <!-- Top bar: layout selector + history and settings (the last two hidden until their phases) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="48dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
@@ -38,7 +38,6 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:enabled="false"
                 android:text="@string/mode_scientific" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -70,6 +69,7 @@
 
     <!-- Display -->
     <LinearLayout
+        android:id="@+id/display"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="2"
@@ -108,13 +108,138 @@
             android:ellipsize="end"
             android:gravity="end|center_vertical"
             android:maxLines="1"
-            android:minHeight="48dp"
+            android:minHeight="40dp"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="24sp" />
     </LinearLayout>
 
+    <!-- Scientific panel: 5 rows x 5 keys (hidden in the basic layout). Labels and
+         descriptions of the keys that depend on 2nd/hyp are set from code. -->
+    <LinearLayout
+        android:id="@+id/scientificPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="9dp"
+        android:layout_marginEnd="9dp"
+        android:layout_weight="0"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout style="@style/Calculator.KeyRow">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keySecond"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_second" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyHyp"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_hyp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyAngle"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_deg" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyOpenParen"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_open_paren" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyCloseParen"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_close_paren" />
+        </LinearLayout>
+        <LinearLayout style="@style/Calculator.KeyRow">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keySin"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_sin" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyCos"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_cos" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyTan"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_tan" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyLn"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_ln" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyLog"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_log" />
+        </LinearLayout>
+        <LinearLayout style="@style/Calculator.KeyRow">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keySquare"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_square" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyPower"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_power" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keySqrt"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_sqrt" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyReciprocal"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_reciprocal" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyFactorial"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_factorial" />
+        </LinearLayout>
+        <LinearLayout style="@style/Calculator.KeyRow">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyPi"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_pi" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyEuler"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_euler" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyExp"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_exp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyAns"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_ans" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyNcr"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_ncr" />
+        </LinearLayout>
+        <LinearLayout style="@style/Calculator.KeyRow">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyMc"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_mc" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyMr"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_mr" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyMPlus"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_m_plus" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyMMinus"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_m_minus" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/keyFraction"
+                style="@style/Widget.Calculator.Key.Function"
+                android:text="@string/key_label_fraction" />
+        </LinearLayout>
+    </LinearLayout>
+
     <!-- Basic keypad: 5 rows x 4 keys -->
     <LinearLayout
+        android:id="@+id/basicKeypad"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="9dp"

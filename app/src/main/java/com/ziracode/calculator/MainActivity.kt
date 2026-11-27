@@ -3,17 +3,20 @@ package com.ziracode.calculator
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.button.MaterialButton
 import com.ziracode.calculator.databinding.ActivityMainBinding
+import com.ziracode.calculator.engine.AngleUnit
 import com.ziracode.calculator.engine.CalcError
 import com.ziracode.calculator.engine.CalculatorSession
 import com.ziracode.calculator.engine.DisplayMode
@@ -36,6 +39,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var session: CalculatorSession
     private lateinit var keys: Map<MaterialButton, Key>
+    private lateinit var functionKeys: List<FunctionKey>
+
+    private var scientific = false
 
     private var decimalSeparator = '.'
     private var resultAutoSizing = false
@@ -51,6 +57,8 @@ class MainActivity : AppCompatActivity() {
             memory = AppState.memory(this)
         )
         restoreSession(savedInstanceState)
+        scientific = AppState.isScientific(this)
+        functionKeys = buildFunctionKeys()
 
         keys = mapOf(
             binding.keyClearAll to Key.CLEAR_ALL,
@@ -73,7 +81,7 @@ class MainActivity : AppCompatActivity() {
             binding.keyDecimal to Key.DECIMAL,
             binding.keyBackspace to Key.BACKSPACE,
             binding.keyEquals to Key.EQUALS
-        )
+        ) + functionKeys.associate { it.button to it.key }
         for ((button, key) in keys) {
             button.setOnClickListener { onKey(it, key) }
         }
@@ -82,6 +90,16 @@ class MainActivity : AppCompatActivity() {
             onKey(it, Key.CLEAR_ALL)
             true
         }
+
+        binding.layoutToggle.check(if (scientific) R.id.modeScientific else R.id.modeBasic)
+        binding.layoutToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            scientific = checkedId == R.id.modeScientific
+            if (!scientific) session.clearModifiers()
+            applyLayout()
+            render()
+        }
+        applyLayout()
 
         binding.expression.onCursorMoved = { position ->
             session.moveCursor(position)
@@ -106,7 +124,7 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
         AppState.save(
             this,
-            scientific = false, // the layout selector arrives in phase 3
+            scientific = scientific,
             angleUnit = session.angleUnit,
             memory = session.memory,
             ans = session.ans
@@ -250,6 +268,129 @@ class MainActivity : AppCompatActivity() {
         result.isLongClickable = mode == DisplayMode.RESULT
 
         binding.indicators.text = buildIndicators()
+        if (scientific) renderFunctionKeys()
+    }
+
+    // ------------------------------------------------- scientific layout
+
+    /** A key of the scientific panel whose label and description may depend on 2nd/hyp/angle. */
+    private class FunctionKey(
+        val button: MaterialButton,
+        val key: Key,
+        val label: (CalculatorSession) -> String,
+        val description: (CalculatorSession) -> String
+    )
+
+    private fun buildFunctionKeys(): List<FunctionKey> {
+        fun fixed(button: MaterialButton, key: Key, label: Int, description: Int) =
+            FunctionKey(button, key, { getString(label) }, { getString(description) })
+
+        // Key with a second function (2nd).
+        fun dual(
+            button: MaterialButton, key: Key,
+            label: Int, secondLabel: Int, description: Int, secondDescription: Int
+        ) = FunctionKey(
+            button, key,
+            { getString(if (it.second) secondLabel else label) },
+            { getString(if (it.second) secondDescription else description) }
+        )
+
+        // sin/cos/tan: the label gets "h" with hyp and the inverse sign with 2nd.
+        fun trig(
+            button: MaterialButton, key: Key, label: Int,
+            normal: Int, inverse: Int, hyperbolic: Int, inverseHyperbolic: Int
+        ) = FunctionKey(
+            button, key,
+            { getString(label) + (if (it.hyp) "h" else "") + (if (it.second) Symbols.RECIPROCAL else "") },
+            {
+                getString(
+                    when {
+                        it.hyp && it.second -> inverseHyperbolic
+                        it.hyp -> hyperbolic
+                        it.second -> inverse
+                        else -> normal
+                    }
+                )
+            }
+        )
+
+        val b = binding
+        return listOf(
+            fixed(b.keySecond, Key.SECOND, R.string.key_label_second, R.string.key_second),
+            fixed(b.keyHyp, Key.HYP, R.string.key_label_hyp, R.string.key_hyp),
+            FunctionKey(
+                b.keyAngle, Key.ANGLE,
+                { getString(if (it.angleUnit == AngleUnit.DEG) R.string.key_label_deg else R.string.key_label_rad) },
+                {
+                    getString(
+                        R.string.key_angle,
+                        getString(if (it.angleUnit == AngleUnit.DEG) R.string.angle_degrees else R.string.angle_radians)
+                    )
+                }
+            ),
+            fixed(b.keyOpenParen, Key.PAREN_OPEN, R.string.key_label_open_paren, R.string.key_open_paren),
+            fixed(b.keyCloseParen, Key.PAREN_CLOSE, R.string.key_label_close_paren, R.string.key_close_paren),
+            trig(b.keySin, Key.SIN, R.string.key_label_sin,
+                R.string.key_sin, R.string.key_asin, R.string.key_sinh, R.string.key_asinh),
+            trig(b.keyCos, Key.COS, R.string.key_label_cos,
+                R.string.key_cos, R.string.key_acos, R.string.key_cosh, R.string.key_acosh),
+            trig(b.keyTan, Key.TAN, R.string.key_label_tan,
+                R.string.key_tan, R.string.key_atan, R.string.key_tanh, R.string.key_atanh),
+            dual(b.keyLn, Key.LN, R.string.key_label_ln, R.string.key_label_exp_e, R.string.key_ln, R.string.key_exp_e),
+            dual(b.keyLog, Key.LOG, R.string.key_label_log, R.string.key_label_ten_power, R.string.key_log, R.string.key_ten_power),
+            dual(b.keySquare, Key.SQUARE, R.string.key_label_square, R.string.key_label_cube, R.string.key_square, R.string.key_cube),
+            dual(b.keyPower, Key.POWER, R.string.key_label_power, R.string.key_label_root_n, R.string.key_power, R.string.key_root_n),
+            dual(b.keySqrt, Key.SQRT, R.string.key_label_sqrt, R.string.key_label_cbrt, R.string.key_sqrt, R.string.key_cbrt),
+            dual(b.keyReciprocal, Key.RECIPROCAL, R.string.key_label_reciprocal, R.string.key_label_abs, R.string.key_reciprocal, R.string.key_abs),
+            fixed(b.keyFactorial, Key.FACTORIAL, R.string.key_label_factorial, R.string.key_factorial),
+            dual(b.keyPi, Key.PI, R.string.key_label_pi, R.string.key_label_random, R.string.key_pi, R.string.key_random),
+            fixed(b.keyEuler, Key.EULER, R.string.key_label_euler, R.string.key_euler),
+            fixed(b.keyExp, Key.EXP, R.string.key_label_exp, R.string.key_exp),
+            fixed(b.keyAns, Key.ANS, R.string.key_label_ans, R.string.key_ans),
+            dual(b.keyNcr, Key.NCR, R.string.key_label_ncr, R.string.key_label_npr, R.string.key_ncr, R.string.key_npr),
+            fixed(b.keyMc, Key.MEMORY_CLEAR, R.string.key_label_mc, R.string.key_mc),
+            fixed(b.keyMr, Key.MEMORY_RECALL, R.string.key_label_mr, R.string.key_mr),
+            fixed(b.keyMPlus, Key.MEMORY_ADD, R.string.key_label_m_plus, R.string.key_m_plus),
+            fixed(b.keyMMinus, Key.MEMORY_SUBTRACT, R.string.key_label_m_minus, R.string.key_m_minus),
+            fixed(b.keyFraction, Key.FRACTION, R.string.key_label_fraction, R.string.key_fraction)
+        )
+    }
+
+    /** Shows or hides the scientific panel and shares the height as the plan says (5.1). */
+    private fun applyLayout() {
+        binding.scientificPanel.visibility = if (scientific) View.VISIBLE else View.GONE
+        // Slightly smaller keys than the plan's 1.6/3.2/4 so the result line always fits.
+        setWeight(binding.display, if (scientific) 2.1f else 2f)
+        setWeight(binding.scientificPanel, if (scientific) 3f else 0f)
+        setWeight(binding.basicKeypad, if (scientific) 3.6f else 5f)
+        // Indicators + expression + result need about 120 dp: never go below it.
+        binding.display.minimumHeight = dp(if (scientific) 124 else 110)
+        if (scientific) renderFunctionKeys()
+    }
+
+    private fun setWeight(view: View, weight: Float) {
+        val params = view.layoutParams as LinearLayout.LayoutParams
+        params.weight = weight
+        view.layoutParams = params
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    /** Updates label and description of every function key, and the active look of 2nd/hyp. */
+    private fun renderFunctionKeys() {
+        val onSurface = colorOf(com.google.android.material.R.attr.colorOnSurface)
+        val container = colorOf(com.google.android.material.R.attr.colorSurfaceContainer)
+        val primary = colorOf(androidx.appcompat.R.attr.colorPrimary)
+        val onPrimary = colorOf(com.google.android.material.R.attr.colorOnPrimary)
+        for (fk in functionKeys) {
+            fk.button.text = fk.label(session)
+            fk.button.contentDescription = fk.description(session)
+            if (fk.key == Key.SECOND || fk.key == Key.HYP) {
+                val active = if (fk.key == Key.SECOND) session.second else session.hyp
+                fk.button.backgroundTintList = ColorStateList.valueOf(if (active) primary else container)
+                fk.button.setTextColor(if (active) onPrimary else onSurface)
+            }
+        }
     }
 
     private fun setResultSize(large: Boolean, view: TextView) {
@@ -271,10 +412,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun buildIndicators(): String {
         val parts = mutableListOf<String>()
+        if (scientific) parts += if (session.angleUnit == AngleUnit.DEG) "DEG" else "RAD"
         if (session.memory != 0.0) parts += "M"
         if (session.second) parts += "2nd"
         if (session.hyp) parts += "hyp"
-        // DEG/RAD are only shown in the scientific layout (phase 3).
         return parts.joinToString("  ")
     }
 
