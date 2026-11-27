@@ -9,10 +9,10 @@ Sin anuncios. Sin rastreo. Ni siquiera pide permiso de Internet.
 
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#requisitos)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](#tecnologías)
-[![Sin permisos](https://img.shields.io/badge/permisos-ninguno-2F5DA8)](#privacidad)
-[![Sin anuncios](https://img.shields.io/badge/anuncios-ninguno-2F5DA8)](#qué-no-hace)
-[![Idiomas](https://img.shields.io/badge/idiomas-7-2F5DA8)](#idiomas)
-[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-2F5DA8)](LICENSE)
+[![Sin permisos](https://img.shields.io/badge/permisos-ninguno-0F7B5F)](#privacidad)
+[![Sin anuncios](https://img.shields.io/badge/anuncios-ninguno-0F7B5F)](#qué-no-hace)
+[![Idiomas](https://img.shields.io/badge/idiomas-7-0F7B5F)](#idiomas)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0F7B5F)](LICENSE)
 [![100 % código escrito por IA](https://img.shields.io/badge/c%C3%B3digo-100%25%20escrito%20por%20IA-8A5CF6?logo=anthropic&logoColor=white)](#desarrollo)
 
 [English](README.md) · **Español**
@@ -20,6 +20,15 @@ Sin anuncios. Sin rastreo. Ni siquiera pide permiso de Internet.
 </div>
 
 ---
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshot-basic.png" width="200" alt="Formato básico con un cálculo y su resultado"><br><sub><b>Básica</b></sub></td>
+    <td align="center"><img src="docs/screenshot-scientific.png" width="200" alt="Formato científico con el panel de funciones"><br><sub><b>Científica</b></sub></td>
+    <td align="center"><img src="docs/screenshot-history.png" width="200" alt="Historial agrupado por día"><br><sub><b>Historial</b></sub></td>
+    <td align="center"><img src="docs/screenshot-settings.png" width="200" alt="Pantalla de ajustes"><br><sub><b>Ajustes</b></sub></td>
+  </tr>
+</table>
 
 ## Por qué Calculadora Científica
 

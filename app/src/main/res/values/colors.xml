@@ -3,7 +3,7 @@
          the whole md_* palette (Material Theme Builder, RECETAS section 5).
          These values are the QR Reader green (#0F7B5F), kept so the skeleton
          looks like the series out of the box. -->
-    <color name="ic_launcher_background">#2F5DA8</color>
+    <color name="ic_launcher_background">#0F7B5F</color>
 
     <!-- Material 3 palette, light theme -->
     <color name="md_primary">#0F7B5F</color>

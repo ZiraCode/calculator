@@ -9,10 +9,10 @@ No ads. No tracking. Not even Internet permission.
 
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](#tech-stack)
-[![No permissions](https://img.shields.io/badge/permissions-none-2F5DA8)](#privacy)
-[![No ads](https://img.shields.io/badge/ads-none-2F5DA8)](#what-it-does-not-do)
-[![Languages](https://img.shields.io/badge/languages-7-2F5DA8)](#languages)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2F5DA8)](LICENSE)
+[![No permissions](https://img.shields.io/badge/permissions-none-0F7B5F)](#privacy)
+[![No ads](https://img.shields.io/badge/ads-none-0F7B5F)](#what-it-does-not-do)
+[![Languages](https://img.shields.io/badge/languages-7-0F7B5F)](#languages)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F7B5F)](LICENSE)
 [![100% AI-written code](https://img.shields.io/badge/code-100%25%20AI--written-8A5CF6?logo=anthropic&logoColor=white)](#development)
 
 **English** · [Español](README.es.md)
@@ -20,6 +20,15 @@ No ads. No tracking. Not even Internet permission.
 </div>
 
 ---
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshot-basic.png" width="200" alt="Basic layout with a calculation and its result"><br><sub><b>Basic</b></sub></td>
+    <td align="center"><img src="docs/screenshot-scientific.png" width="200" alt="Scientific layout with the functions panel"><br><sub><b>Scientific</b></sub></td>
+    <td align="center"><img src="docs/screenshot-history.png" width="200" alt="History grouped by day"><br><sub><b>History</b></sub></td>
+    <td align="center"><img src="docs/screenshot-settings.png" width="200" alt="Settings screen"><br><sub><b>Settings</b></sub></td>
+  </tr>
+</table>
 
 ## Why Scientific Calculator
 

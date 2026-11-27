@@ -73,6 +73,7 @@
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupFirst"
                 app:strokeWidth="0dp">
 
@@ -129,6 +130,7 @@
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupMiddle"
                 app:strokeWidth="0dp">
 
@@ -183,6 +185,7 @@
                 android:layout_marginBottom="2dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupLast"
                 app:strokeWidth="0dp">
 
@@ -236,6 +239,7 @@
                 android:layout_marginBottom="2dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupSingle"
                 app:strokeWidth="0dp">
 
@@ -289,6 +293,7 @@
                 android:layout_marginBottom="2dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupFirst"
                 app:strokeWidth="0dp">
 
@@ -339,6 +344,7 @@
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupLast"
                 app:strokeWidth="0dp">
 
@@ -387,6 +393,7 @@
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupFirst"
                 app:strokeWidth="0dp">
 
@@ -430,6 +437,7 @@
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Calculator.CardGroupLast"
                 app:strokeWidth="0dp">
 

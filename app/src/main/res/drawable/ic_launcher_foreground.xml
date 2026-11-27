@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launcher icon: a calculator drawn with white strokes (body, screen and the
-     plus, minus, times and equals keys) on the brand blue background.
+     plus, minus, times and equals keys) on the brand green background.
      108x108 with everything inside the 66dp safe-zone circle: the group
      scales the drawing to 80%. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
